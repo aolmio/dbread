@@ -21,32 +21,56 @@
       --surface-sub: #f1f5f9;
       --border: #e2e8f0;
       --border-focus: #0ea5e9;
-      
+
       --text: #0f172a;
       --text-sub: #475569;
       --text-muted: #94a3b8;
-      
+
       --primary: #0284c7;
       --primary-light: #e0f2fe;
       --primary-glow: rgba(2, 132, 199, 0.12);
-      
+
       --net-bg: #1e3a8a;
       --net-text: #ffffff;
       --smith-bg: #b45309;
       --smith-text: #ffffff;
       --profit-bg: #15803d;
       --profit-text: #ffffff;
-      
+
+      --field-category-bg: #ede9fe;
+      --field-category-fg: #5b21b6;
+      --field-category-bd: #c4b5fd;
+
+      --field-name-bg: #e0f2fe;
+      --field-name-fg: #0369a1;
+      --field-name-bd: #7dd3fc;
+
+      --field-qty-bg: #dcfce7;
+      --field-qty-fg: #166534;
+      --field-qty-bd: #86efac;
+
+      --field-smith-bg: #fef3c7;
+      --field-smith-fg: #92400e;
+      --field-smith-bd: #fcd34d;
+
+      --field-notes-bg: #fce7f3;
+      --field-notes-fg: #9d174d;
+      --field-notes-bd: #f9a8d4;
+
+      --field-date-bg: #ccfbf1;
+      --field-date-fg: #115e59;
+      --field-date-bd: #5eead4;
+
       --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
       --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
       --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
       --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.08);
-      
+
       --radius-sm: 6px;
       --radius-md: 12px;
       --radius-lg: 16px;
       --radius-xl: 24px;
-      
+
       --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
       --font-serif: 'Playfair Display', Georgia, serif;
       --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
@@ -58,22 +82,46 @@
       --surface-sub: #334155;
       --border: #334155;
       --border-focus: #38bdf8;
-      
+
       --text: #f8fafc;
       --text-sub: #cbd5e1;
       --text-muted: #64748b;
-      
+
       --primary: #38bdf8;
       --primary-light: #0c4a6e;
       --primary-glow: rgba(56, 189, 248, 0.15);
-      
+
       --net-bg: #2563eb;
       --net-text: #ffffff;
       --smith-bg: #d97706;
       --smith-text: #ffffff;
       --profit-bg: #16a34a;
       --profit-text: #ffffff;
-      
+
+      --field-category-bg: rgba(139, 92, 246, 0.24);
+      --field-category-fg: #ddd6fe;
+      --field-category-bd: #8b5cf6;
+
+      --field-name-bg: rgba(14, 165, 233, 0.24);
+      --field-name-fg: #bae6fd;
+      --field-name-bd: #38bdf8;
+
+      --field-qty-bg: rgba(34, 197, 94, 0.24);
+      --field-qty-fg: #bbf7d0;
+      --field-qty-bd: #4ade80;
+
+      --field-smith-bg: rgba(245, 158, 11, 0.24);
+      --field-smith-fg: #fde68a;
+      --field-smith-bd: #fbbf24;
+
+      --field-notes-bg: rgba(236, 72, 153, 0.24);
+      --field-notes-fg: #fbcfe8;
+      --field-notes-bd: #f472b6;
+
+      --field-date-bg: rgba(20, 184, 166, 0.24);
+      --field-date-fg: #99f6e4;
+      --field-date-bd: #2dd4bf;
+
       --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
       --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
       --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -4px rgba(0, 0, 0, 0.4);
@@ -626,8 +674,29 @@
     }
 
     .cell-name {
-      font-weight: 600;
-      color: var(--text);
+      font-weight: 400;
+      font-style: normal;
+      color: var(--field-name-fg);
+      background: var(--field-name-bg);
+      border: 1px solid var(--field-name-bd);
+      border-radius: var(--radius-sm);
+      padding: 3px 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .copy-name-btn {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-style: normal;
+      font-size: 12px;
+      color: inherit;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0 2px;
+      line-height: 1;
     }
 
     .cell-code {
@@ -637,7 +706,7 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      margin-top: 2px;
+      margin-top: 6px;
     }
 
     .cell-g {
@@ -674,9 +743,9 @@
     }
 
     .bdg-qty {
-      background: var(--surface-sub);
-      color: var(--text);
-      border: 1px solid var(--border);
+      background: var(--field-qty-bg);
+      color: var(--field-qty-fg);
+      border: 1px solid var(--field-qty-bd);
       font-weight: 700;
       font-size: 13px;
       padding: 4px 10px;
@@ -689,16 +758,54 @@
     .bdg-net { background: var(--net-bg); color: var(--net-text); }
     .bdg-smith { background: var(--smith-bg); color: var(--smith-text); }
     .bdg-profit { background: var(--profit-bg); color: var(--profit-text); }
-    
+
     .bdg-cat {
-      background: var(--surface-sub);
-      color: var(--text-sub);
-      border: 1px solid var(--border);
+      background: var(--field-category-bg);
+      color: var(--field-category-fg);
+      border: 1px solid var(--field-category-bd);
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       padding: 4px 12px;
       border-radius: 20px;
       min-width: unset;
+    }
+
+    .field-hl-category {
+      background: var(--field-category-bg) !important;
+      color: var(--field-category-fg) !important;
+      border-color: var(--field-category-bd) !important;
+    }
+
+    .field-hl-item_name {
+      background: var(--field-name-bg) !important;
+      color: var(--field-name-fg) !important;
+      border-color: var(--field-name-bd) !important;
+      font-weight: 400 !important;
+      font-style: normal !important;
+    }
+
+    .field-hl-qty_on_hand {
+      background: var(--field-qty-bg) !important;
+      color: var(--field-qty-fg) !important;
+      border-color: var(--field-qty-bd) !important;
+    }
+
+    .field-hl-goldsmith_id {
+      background: var(--field-smith-bg) !important;
+      color: var(--field-smith-fg) !important;
+      border-color: var(--field-smith-bd) !important;
+    }
+
+    .field-hl-notes {
+      background: var(--field-notes-bg) !important;
+      color: var(--field-notes-fg) !important;
+      border-color: var(--field-notes-bd) !important;
+    }
+
+    .field-hl-listed_date {
+      background: var(--field-date-bg) !important;
+      color: var(--field-date-fg) !important;
+      border-color: var(--field-date-bd) !important;
     }
 
     .empty {
@@ -713,7 +820,7 @@
     }
 
     .mobile-list {
-      display:none;
+      display: none;
     }
 
     .msort-bar {
@@ -761,20 +868,29 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
+      gap: 10px;
       margin-bottom: 8px;
     }
 
     .card-name {
-      font-weight: 700;
-      font-size: 16px;
-      color: var(--text);
+      font-weight: 400;
+      font-style: normal;
+      font-size: 15px;
+      color: var(--field-name-fg);
+      background: var(--field-name-bg);
+      border: 1px solid var(--field-name-bd);
+      border-radius: var(--radius-sm);
+      padding: 3px 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .card-code {
       font-size: 12px;
       color: var(--primary);
       font-weight: 700;
-      margin-top: 2px;
+      margin-top: 6px;
     }
 
     .card-wt {
@@ -867,8 +983,17 @@
     }
 
     .modal-title {
-      font-size: 18px;
-      font-weight: 700;
+      font-size: 16px;
+      font-weight: 400;
+      font-style: normal;
+      color: var(--field-name-fg);
+      background: var(--field-name-bg);
+      border: 1px solid var(--field-name-bd);
+      border-radius: var(--radius-sm);
+      padding: 3px 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .modal-close {
@@ -943,7 +1068,7 @@
 
     .detail-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
       gap: 8px;
     }
 
@@ -965,6 +1090,7 @@
       font-size: 13px;
       font-weight: 600;
       word-break: break-all;
+      margin-top: 2px;
     }
 
     .toast {
@@ -1159,7 +1285,7 @@
   <div class="modal-panel" id="modalPanel">
     <div class="modal-handle"></div>
     <div class="modal-hdr">
-      <h2 class="modal-title" id="modalTitle">Item Detail</h2>
+      <div class="modal-title" id="modalTitle">Item Detail</div>
       <button class="modal-close" id="modalClose">✕</button>
     </div>
     <div class="modal-body" id="modalBody"></div>
@@ -1177,10 +1303,19 @@ const INPUT_GRAM_BASE = 16.606;
 let CURRENT_GRAM_BASE = 16.3293;
 
 const PALETTE = [
-  '#0284c7', '#d97706', '#16a34a', '#dc2626', '#4f46e5', 
-  '#2563eb', '#db2777', '#0891b2', '#ea580c', '#7c3aed', 
+  '#0284c7', '#d97706', '#16a34a', '#dc2626', '#4f46e5',
+  '#2563eb', '#db2777', '#0891b2', '#ea580c', '#7c3aed',
   '#059669', '#9333ea'
 ];
+
+const HIGHLIGHT_FIELDS = new Set([
+  'category',
+  'item_name',
+  'qty_on_hand',
+  'goldsmith_id',
+  'notes',
+  'listed_date'
+]);
 
 let db = null, data = [], selected = new Set(['All']),
     sort = { key: 'net_grams_total', asc: false },
@@ -1194,6 +1329,26 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g,
 const debounce = (fn, d = 250) => {
   let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), d); };
 };
+
+function copyText(text, label = 'Copied') {
+  const val = String(text ?? '');
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(val).then(() => showToast(`📋 ${label}: ${val}`));
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = val;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast(`📋 ${label}: ${val}`);
+  }
+}
+
+function copyItemName(idx) {
+  if (idx === undefined || !data[idx]) return;
+  copyText(data[idx].item_name || '', 'Copied item name');
+}
 
 function updateGramBaseConstants(baseValue) {
   CURRENT_GRAM_BASE = baseValue;
@@ -1260,18 +1415,7 @@ function showToast(msg) {
 
 function copyCode(idx) {
   if (idx === undefined || !data[idx]) return;
-  const code = String(data[idx].item_code);
-  if (navigator.clipboard) {
-    navigator.clipboard.writeText(code).then(() => showToast('📋 Copied: ' + code));
-  } else {
-    const ta = document.createElement('textarea');
-    ta.value = code;
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand('copy');
-    document.body.removeChild(ta);
-    showToast('📋 Copied: ' + code);
-  }
+  copyText(String(data[idx].item_code), 'Copied');
 }
 
 function detail(idx) {
@@ -1280,7 +1424,10 @@ function detail(idx) {
   const tg = totalNetGrams(i);
   const isCompact = document.body.classList.contains('hide-smith-active');
 
-  $('modalTitle').textContent = i.item_name || 'Item Detail';
+  $('modalTitle').innerHTML = `
+    <span>${esc(i.item_name || 'Item Detail')}</span>
+    <button type="button" class="copy-name-btn" onclick="copyItemName(${idx})" title="Copy item name">📋</button>
+  `;
 
   const customEntries = Object.entries(i).filter(([key]) => {
     if (isCompact) {
@@ -1328,11 +1475,18 @@ function detail(idx) {
     </div>
     <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; color:var(--text-muted); margin-bottom:8px">All Fields</div>
     <div class="detail-grid">
-      ${customEntries.map(([k,v])=>`
-        <div class="detail-box">
+      ${customEntries.map(([k,v])=>{
+        const normKey = String(k).toLowerCase();
+        const hlClass = HIGHLIGHT_FIELDS.has(normKey) ? ` field-hl-${normKey}` : '';
+        const copyBtn = normKey === 'item_name'
+          ? `<button type="button" class="copy-name-btn" onclick="event.stopPropagation(); copyItemName(${idx})" title="Copy item name">📋</button>`
+          : '';
+        return `
+        <div class="detail-box${hlClass}">
           <div class="detail-key">${esc(k)}</div>
-          <div class="detail-val">${esc(v)}</div>
-        </div>`).join('')}
+          <div class="detail-val">${esc(v)} ${copyBtn}</div>
+        </div>`;
+      }).join('')}
     </div>`;
 
   openModal();
@@ -1355,7 +1509,7 @@ async function loadDB(file) {
       locateFile: f => `https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/${f}`
     });
     db = new SQL.Database(new Uint8Array(await file.arrayBuffer()));
-    
+
     let checkSmithStmt;
     try {
       checkSmithStmt = db.prepare("PRAGMA table_info(items)");
@@ -1364,7 +1518,7 @@ async function loadDB(file) {
         columns.push(checkSmithStmt.getAsObject().name.toLowerCase());
       }
       const findSmithCol = columns.some(c => c.includes('smith'));
-      
+
       if (!findSmithCol) {
         hasSmithData = false;
       } else {
@@ -1564,7 +1718,10 @@ function render() {
       const idx = data.indexOf(i);
       return `<tr data-idx="${idx}">
         <td>
-          <div class="cell-name">${esc(i.item_name)}</div>
+          <div class="cell-name">
+            <span>${esc(i.item_name)}</span>
+            <button type="button" class="copy-name-btn" data-copy-name="${idx}" title="Copy item name">📋</button>
+          </div>
           <div class="cell-code" data-copy="${idx}">
             ${esc(i.item_code)} <span style="opacity:.6; cursor:pointer;">📋</span>
           </div>
@@ -1601,7 +1758,10 @@ function render() {
       return `<div class="item-card" data-idx="${idx}">
         <div class="card-r1">
           <div>
-            <div class="card-name">${esc(i.item_name)}</div>
+            <div class="card-name">
+              <span>${esc(i.item_name)}</span>
+              <button type="button" class="copy-name-btn" data-copy-name="${idx}" title="Copy item name">📋</button>
+            </div>
             <div class="card-code" data-copy="${idx}">${esc(i.item_code)} 📋</div>
           </div>
           <span class="bdg bdg-qty">${i.qty_on_hand||0}</span>
@@ -1639,11 +1799,15 @@ $('tbody').addEventListener('dblclick', e => {
 });
 
 $('tbody').addEventListener('click', e => {
+  const copyNameEl = e.target.closest('[data-copy-name]');
+  if (copyNameEl) { e.stopPropagation(); copyItemName(+copyNameEl.dataset.copyName); return; }
   const copyEl = e.target.closest('[data-copy]');
   if (copyEl) { e.stopPropagation(); copyCode(+copyEl.dataset.copy); return; }
 });
 
 $('mobileList').addEventListener('click', e => {
+  const copyNameEl = e.target.closest('[data-copy-name]');
+  if (copyNameEl) { e.stopPropagation(); copyItemName(+copyNameEl.dataset.copyName); return; }
   const copyEl = e.target.closest('[data-copy]');
   if (copyEl) { e.stopPropagation(); copyCode(+copyEl.dataset.copy); return; }
   const card = e.target.closest('.item-card[data-idx]');
